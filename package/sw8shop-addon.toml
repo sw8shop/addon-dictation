@@ -1,0 +1,13 @@
+manifest_version = 11
+id = "dictation"
+name = "Dictation"
+version = "0.4.3"
+description = "Turns speech into text in an agent's message box, and lets you call agents, with models on this computer. On a Mac it needs macOS 15 or later"
+
+[dictation]
+command = ["bin/sw8shop-dictation"]
+calls = "The sound goes only to the computer of the agent, and the voice runs there."
+
+[setup]
+title = "Dictation"
+command = ["bin/sw8shop-dictation", "setup"]

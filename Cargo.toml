@@ -1,0 +1,43 @@
+[package]
+name = "sw8-addon-dictation"
+# Its own version, the same as in package/sw8shop-addon.toml.
+version = "0.4.3"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+
+[[bin]]
+name = "sw8shop-dictation"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+opus = "0.4"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic", "api-24"] }
+rustfft = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+sw8-contract = { git = "https://github.com/sw8shop/sw8shop.git", tag = "contract-18" }
+tract-onnx = "0.22"
+unicode-normalization = "0.1"
+uuid = "1"
+whisper-rs = "0.16"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+whisper-rs = { version = "0.16", features = ["raw-api", "vulkan"] }
+
+[target.'cfg(windows)'.dependencies]
+uds_windows = "1"
+
+[build-dependencies]
+cc = "1"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# A repository of its own, also where it is a submodule of sw8shop.
+[workspace]
